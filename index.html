@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zé Botões — Catálogo de Times e Seleções</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f4f1ea;
+      --bg-sidebar: #13291b;
+      --bg-sidebar-hover: #1d3d28;
+      --bg-sidebar-active: #275437;
+      --bg-card: #ffffff;
+      --ink-main: #18201b;
+      --ink-muted: #5c6860;
+      --ink-sidebar: #e7efe9;
+      --accent-green: #1f6f3b;
+      --accent-gold: #f2b705;
+      --accent-whats: #16a34a;
+      --border-soft: #e2ddd2;
+      --shadow-card: 0 8px 24px rgba(19, 41, 27, 0.06);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    .font-display {
+      font-family: "Luckiest Guy", cursive;
+      letter-spacing: 0.04em;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 265px;
+      background: linear-gradient(180deg, var(--bg-sidebar) 0%, #0d1d13 100%);
+      color: var(--ink-sidebar);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      flex-shrink: 0;
+      border-right: 4px solid var(--accent-gold);
+      z-index: 30;
+    }
+
+    .brand-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(242, 183, 5, 0.35);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .brand-title {
+      font-family: "Luckiest Guy", cursive;
+      font-size: 2rem;
+      color: var(--accent-gold);
+      line-height: 1.05;
+      text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #c7d6cc;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    .nav-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #9cb2a4;
+      margin-bottom: 10px;
+      padding-left: 8px;
+      font-weight: 700;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--ink-sidebar);
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-sidebar-hover);
+    }
+
+    .nav-btn.active {
+      background: var(--bg-sidebar-active);
+      border-color: var(--accent-gold);
+      color: #ffffff;
+    }
+
+    .nav-count {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .nav-btn.active .nav-count {
+      background: var(--accent-gold);
+      color: #13291b;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 0.8rem;
+      color: #b7c9bd;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .whats-sidebar-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--accent-whats);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .whats-sidebar-link:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    /* Main Content */
+    .main-area {
+      flex: 1;
+      min-width: 0;
+      padding: 28px 32px 48px;
+    }
+
+    .mobile-topbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-sidebar);
+      color: #ffffff;
+      padding: 12px 16px;
+      border-bottom: 3px solid var(--accent-gold);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+    }
+
+    .menu-toggle {
+      background: var(--accent-gold);
+      color: #13291b;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .hero-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .page-title {
+      font-family: "Luckiest Guy", cursive;
+      font-size: 2.1rem;
+      color: var(--accent-green);
+      line-height: 1.1;
+    }
+
+    .page-subtitle {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .status-pill {
+      background: #eef6f0;
+      color: var(--accent-green);
+      border: 1px solid #cce3d3;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Filters */
+    .filters-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .filter-group label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .filter-group select,
+    .filter-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d5cfc2;
+      border-radius: var(--radius-md);
+      background: #fcfbf8;
+      color: var(--ink-main);
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 0.88rem;
+    }
+
+    .btn-clear {
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid #d5cfc2;
+      background: #f4f1ea;
+      color: var(--ink-main);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      height: 40px;
+    }
+
+    .btn-clear:hover {
+      background: #e9e4d8;
+    }
+
+    /* Catalog Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+    }
+
+    .item-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .item-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(19, 41, 27, 0.1);
+    }
+
+    .card-media {
+      position: relative;
+      background: #e9efe9;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card-media img.uniform-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(19, 41, 27, 0.82);
+      color: #ffffff;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brasao-thumb {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #f8f7f3;
+      padding: 3px;
+      border: 1px solid var(--border-soft);
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink-main);
+      line-height: 1.25;
+    }
+
+    .card-meta {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .meta-tag {
+      background: #f4f1ea;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-gallery {
+      flex: 1;
+      padding: 10px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-soft);
+      background: #f8f7f3;
+      color: var(--ink-main);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-gallery:hover {
+      background: #eee9de;
+    }
+
+    .btn-whats {
+      flex: 1.2;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--accent-whats);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-whats:hover {
+      filter: brightness(0.95);
+    }
+
+    .empty-state {
+      background: var(--bg-card);
+      border: 1px dashed #cfc8b8;
+      border-radius: var(--radius-lg);
+      padding: 44px 24px;
+      text-align: center;
+      color: var(--ink-muted);
+      grid-column: 1 / -1;
+    }
+
+    .empty-state h3 {
+      font-family: "Luckiest Guy", cursive;
+      font-size: 1.5rem;
+      color: var(--accent-green);
+      margin-bottom: 8px;
+    }
+
+    /* Modal Galeria */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 18, 13, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      max-width: 720px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-close {
+      background: #f4f1ea;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .modal-main-img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: contain;
+      background: #f4f1ea;
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .modal-thumbs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    .modal-thumbs img {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      opacity: 0.75;
+    }
+
+    .modal-thumbs img.active {
+      border-color: var(--accent-green);
+      opacity: 1;
+    }
+
+    @media (max-width: 860px) {
+      body {
+        flex-direction: column;
+      }
+
+      .mobile-topbar {
+        display: flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: -280px;
+        top: 0;
+        height: 100vh;
+        transition: left 0.22s ease;
+      }
+
+      .sidebar.open {
+        left: 0;
+      }
+
+      .main-area {
+        padding: 18px 16px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-topbar">
+    <span class="font-display" style="color: var(--accent-gold); font-size: 1.35rem;">ZÉ BOTÕES</span>
+    <button class="menu-toggle" id="btnMenuMobile" type="button">Menu</button>
+  </div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand-box">
+      <div class="brand-title">ZÉ BOTÕES</div>
+      <div class="brand-sub">Times de Botão Sob Encomenda</div>
+    </div>
+
+    <div>
+      <div class="nav-label">Categorias</div>
+      <div class="nav-list" id="categoryNav">
+        <button class="nav-btn active" data-category="TIMES" type="button">
+          <span>TIMES</span>
+          <span class="nav-count" id="count-TIMES">0</span>
+        </button>
+        <button class="nav-btn" data-category="SELECOES" type="button">
+          <span>SELECOES</span>
+          <span class="nav-count" id="count-SELECOES">0</span>
+        </button>
+        <button class="nav-btn" data-category="BANDAS" type="button">
+          <span>BANDAS</span>
+          <span class="nav-count" id="count-BANDAS">0</span>
+        </button>
+        <button class="nav-btn" data-category="DESENHOS" type="button">
+          <span>DESENHOS</span>
+          <span class="nav-count" id="count-DESENHOS">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <div>Atendimento direto e encomendas personalizadas:</div>
+      <a
+        class="whats-sidebar-link"
+        href="https://wa.me/5511982591584?text=Ol%C3%A1!%20Vim%20do%20cat%C3%A1logo%20da%20Z%C3%A9%20Bot%C3%B5es."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="hero-header">
+      <div>
+        <h1 class="page-title" id="currentCategoryTitle">TIMES</h1>
+        <p class="page-subtitle" id="currentCategorySubtitle">
+          Escolha o uniforme, veja as fotos e peça direto pelo WhatsApp.
+        </p>
+      </div>
+      <div class="status-pill" id="resultsCounter">Carregando catálogo...</div>
+    </header>
+
+    <section class="filters-box" aria-label="Filtros do catálogo">
+      <div class="filter-group">
+        <label for="filterContinente">Continente</label>
+        <select id="filterContinente">
+          <option value="">Todos</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterPais">País</label>
+        <select id="filterPais">
+          <option value="">Todos</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterEstado">Estado</label>
+        <select id="filterEstado">
+          <option value="">Todos</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterTemporada">Temporada</label>
+        <select id="filterTemporada">
+          <option value="">Todas</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterBusca">Buscar clube / seleção</label>
+        <input id="filterBusca" type="text" placeholder="Ex.: Flamengo, Argentina, 1986..." />
+      </div>
+
+      <button class="btn-clear" id="btnLimparFiltros" type="button">Limpar filtros</button>
+    </section>
+
+    <section class="catalog-grid" id="catalogGrid"></section>
+  </main>
+
+  <div class="modal-backdrop" id="galleryModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle" style="font-size: 1.05rem; font-weight: 800;"></h2>
+        <button class="modal-close" id="btnCloseModal" type="button" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <img id="modalMainImg" class="modal-main-img" src="" alt="" />
+        <div class="modal-thumbs" id="modalThumbs"></div>
+        <div style="display: flex; justify-content: flex-end;">
+          <a id="modalWhatsLink" class="btn-whats" style="max-width: 240px;" href="#" target="_blank" rel="noopener noreferrer">
+            Pedir no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Cole aqui a URL CSV publicada da aba "Catalogo" no Google Sheets
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSTRc6b4a9MIon6eQp1WXC9A2qIFZIjiplZzmtDVEItAJ4vBi1mtZOO8jrXS89XF0mnqU4KDGab9MdB/pub?gid=1478472155&single=true&output=csv";
+    const WHATSAPP_NUMBER = "5511982591584";
+
+    // Dados de exemplo caso a URL CSV ainda não tenha sido configurada
+    const SAMPLE_ROWS = [
+      {
+        Tipo: "SELECOES",
+        Continente: "AMERICA",
+        Pais: "Argentina",
+        Estado: "",
+        Clube_Selecao: "Argentina",
+        Temporada: "1986",
+        Uniforme: "01",
+        Brasao_Nome: "brasao-argentina.png",
+        Brasao_Url: "https://lh3.googleusercontent.com/d/1dQQ7v4J",
+        Fotos_Urls: "https://lh3.googleusercontent.com/d/1dQQ7v4J",
+        Link_WhatsApp: ""
+      }
+    ];
+
+    let allItems = [];
+    let activeCategory = "TIMES";
+
+    const els = {
+      sidebar: document.getElementById("sidebar"),
+      btnMenuMobile: document.getElementById("btnMenuMobile"),
+      categoryNav: document.getElementById("categoryNav"),
+      currentCategoryTitle: document.getElementById("currentCategoryTitle"),
+      currentCategorySubtitle: document.getElementById("currentCategorySubtitle"),
+      resultsCounter: document.getElementById("resultsCounter"),
+      filterContinente: document.getElementById("filterContinente"),
+      filterPais: document.getElementById("filterPais"),
+      filterEstado: document.getElementById("filterEstado"),
+      filterTemporada: document.getElementById("filterTemporada"),
+      filterBusca: document.getElementById("filterBusca"),
+      btnLimparFiltros: document.getElementById("btnLimparFiltros"),
+      catalogGrid: document.getElementById("catalogGrid"),
+      galleryModal: document.getElementById("galleryModal"),
+      btnCloseModal: document.getElementById("btnCloseModal"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalMainImg: document.getElementById("modalMainImg"),
+      modalThumbs: document.getElementById("modalThumbs"),
+      modalWhatsLink: document.getElementById("modalWhatsLink")
+    };
+
+    // Parser CSV compatível com campos entre aspas e vírgulas internas
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+
+        if (char === '"') {
+          if (inQuotes && next === '"') {
+            field += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === "," && !inQuotes) {
+          row.push(field);
+          field = "";
+        } else if ((char === "\n" || char === "\r") && !inQuotes) {
+          if (char === "\r" && next === "\n") i++;
+          row.push(field);
+          if (row.some((cell) => cell.trim() !== "")) {
+            rows.push(row);
+          }
+          row = [];
+          field = "";
+        } else {
+          field += char;
+        }
+      }
+
+      if (field.length > 0 || row.length > 0) {
+        row.push(field);
+        if (row.some((cell) => cell.trim() !== "")) {
+          rows.push(row);
+        }
+      }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map((h) => h.trim());
+
+      return rows.slice(1).map((cols) => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = (cols[idx] || "").trim();
+        });
+        return obj;
+      });
+    }
+
+    function buildWhatsAppUrl(item) {
+      if (item.Link_WhatsApp && item.Link_WhatsApp.startsWith("http")) {
+        return item.Link_WhatsApp;
+      }
+      const titulo = [item.Clube_Selecao, item.Temporada, item.Uniforme ? "Uniforme " + item.Uniforme : ""]
+        .filter(Boolean)
+        .join(" - ");
+      const msg = "Olá! Vi o " + titulo + " no catálogo da Zé Botões e gostaria de fazer um pedido.";
+      return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
+    }
+
+    function normalizeRow(raw) {
+      const fotos = (raw.Fotos_Urls || "")
+        .split("|")
+        .map((u) => u.trim())
+        .filter(Boolean);
+
+      const brasaoValido =
+        raw.Brasao_Url &&
+        raw.Brasao_Url.startsWith("http") &&
+        (raw.Brasao_Nome || "").toUpperCase() !== "SEM-BRASAO";
+
+      return {
+        Tipo: (raw.Tipo || "").toUpperCase().trim(),
+        Continente: (raw.Continente || "").toUpperCase().trim(),
+        Pais: (raw.Pais || "").trim(),
+        Estado: (raw.Estado || "").trim(),
+        Clube_Selecao: (raw.Clube_Selecao || "").trim(),
+        Temporada: (raw.Temporada || "").trim(),
+        Uniforme: (raw.Uniforme || "").trim(),
+        Brasao_Url: brasaoValido ? raw.Brasao_Url.trim() : "",
+        Fotos_Urls: fotos,
+        Link_WhatsApp: buildWhatsAppUrl(raw)
+      };
+    }
+
+    function updateCategoryCounts() {
+      ["TIMES", "SELECOES", "BANDAS", "DESENHOS"].forEach((cat) => {
+        const total = allItems.filter((item) => item.Tipo === cat).length;
+        const badge = document.getElementById("count-" + cat);
+        if (badge) badge.textContent = total;
+      });
+    }
+
+    function populateSelect(selectEl, values, placeholder) {
+      const current = selectEl.value;
+      const unique = Array.from(new Set(values.filter(Boolean))).sort((a, b) =>
+        a.localeCompare(b, "pt-BR")
+      );
+      selectEl.innerHTML =
+        `<option value="">${placeholder}</option>` +
+        unique.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
+
+      if (unique.includes(current)) {
+        selectEl.value = current;
+      } else {
+        selectEl.value = "";
+      }
+    }
+
+    function syncFilterOptions() {
+      const baseCategoryItems = allItems.filter((item) => item.Tipo === activeCategory);
+
+      populateSelect(
+        els.filterContinente,
+        baseCategoryItems.map((i) => i.Continente),
+        "Todos"
+      );
+
+      const afterCont = els.filterContinente.value
+        ? baseCategoryItems.filter((i) => i.Continente === els.filterContinente.value)
+        : baseCategoryItems;
+
+      populateSelect(els.filterPais, afterCont.map((i) => i.Pais), "Todos");
+
+      const afterPais = els.filterPais.value
+        ? afterCont.filter((i) => i.Pais === els.filterPais.value)
+        : afterCont;
+
+      populateSelect(els.filterEstado, afterPais.map((i) => i.Estado), "Todos");
+
+      const afterEstado = els.filterEstado.value
+        ? afterPais.filter((i) => i.Estado === els.filterEstado.value)
+        : afterPais;
+
+      populateSelect(els.filterTemporada, afterEstado.map((i) => i.Temporada), "Todas");
+    }
+
+    function getFilteredItems() {
+      const cont = els.filterContinente.value;
+      const pais = els.filterPais.value;
+      const estado = els.filterEstado.value;
+      const temp = els.filterTemporada.value;
+      const busca = els.filterBusca.value.trim().toLowerCase();
+
+      return allItems.filter((item) => {
+        if (item.Tipo !== activeCategory) return false;
+        if (cont && item.Continente !== cont) return false;
+        if (pais && item.Pais !== pais) return false;
+        if (estado && item.Estado !== estado) return false;
+        if (temp && item.Temporada !== temp) return false;
+        if (busca) {
+          const hay = [item.Clube_Selecao, item.Pais, item.Estado, item.Temporada, item.Uniforme]
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(busca)) return false;
+        }
+        return true;
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCatalog() {
+      const items = getFilteredItems();
+      els.resultsCounter.textContent =
+        items.length === 1 ? "1 uniforme encontrado" : `${items.length} uniformes encontrados`;
+
+      if (items.length === 0) {
+        const msgExtra =
+          activeCategory === "BANDAS" || activeCategory === "DESENHOS"
+            ? "Essa categoria está preparada na navegação e receberá os itens em breve."
+            : "Tente limpar ou alterar os filtros selecionados.";
+
+        els.catalogGrid.innerHTML = `
+          <div class="empty-state">
+            <h3>Nenhum item encontrado em ${escapeHtml(activeCategory)}</h3>
+            <p>${msgExtra}</p>
+          </div>
+        `;
+        return;
+      }
+
+      els.catalogGrid.innerHTML = items
+        .map((item, idx) => {
+          const title = [item.Clube_Selecao, item.Temporada]
+            .filter(Boolean)
+            .join(" - ") || "Item sem título";
+
+          const coverUrl = item.Fotos_Urls[0] || item.Brasao_Url || "";
+          const photoCount = item.Fotos_Urls.length;
+
+          const brasaoHtml = item.Brasao_Url
+            ? `<img class="brasao-thumb" src="${escapeHtml(item.Brasao_Url)}" alt="Brasão ${escapeHtml(item.Clube_Selecao)}" onerror="this.style.display='none'" />`
+            : "";
+
+          const mediaHtml = coverUrl
+            ? `<img class="uniform-photo" src="${escapeHtml(coverUrl)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\\'height:100%;display:flex;align-items:center;justify-content:center;color:#5c6860;font-weight:700;font-size:0.85rem;\\'>Foto indisponível no momento</div>'" />`
+            : `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#5c6860;font-weight:700;font-size:0.85rem;">Sem foto cadastrada</div>`;
+
+          const tags = [
+            item.Uniforme ? `Uniforme ${item.Uniforme}` : "",
+            item.Pais,
+            item.Estado
+          ]
+            .filter(Boolean)
+            .map((t) => `<span class="meta-tag">${escapeHtml(t)}</span>`)
+            .join("");
+
+          return `
+            <article class="item-card">
+              <div class="card-media" onclick="openGallery(${idx})">
+                ${mediaHtml}
+                ${photoCount > 0 ? `<span class="photo-badge">${photoCount} ${photoCount === 1 ? "foto" : "fotos"}</span>` : ""}
+              </div>
+              <div class="card-body">
+                <div class="card-top-row">
+                  ${brasaoHtml}
+                  <h2 class="card-title">${escapeHtml(title)}</h2>
+                </div>
+                <div class="card-meta">${tags}</div>
+                <div class="card-actions">
+                  <button class="btn-gallery" type="button" onclick="openGallery(${idx})">Ver fotos</button>
+                  <a class="btn-whats" href="${escapeHtml(item.Link_WhatsApp)}" target="_blank" rel="noopener noreferrer">
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    window.openGallery = function (filteredIndex) {
+      const items = getFilteredItems();
+      const item = items[filteredIndex];
+      if (!item) return;
+
+      const title = [item.Clube_Selecao, item.Temporada, item.Uniforme ? "Uniforme " + item.Uniforme : ""]
+        .filter(Boolean)
+        .join(" - ");
+
+      const gallery = item.Fotos_Urls.length > 0 ? item.Fotos_Urls : item.Brasao_Url ? [item.Brasao_Url] : [];
+      els.modalTitle.textContent = title;
+      els.modalWhatsLink.href = item.Link_WhatsApp;
+      els.modalMainImg.src = gallery[0] || "";
+      els.modalMainImg.alt = title;
+
+      els.modalThumbs.innerHTML = gallery
+        .map(
+          (url, i) => `
+          <img
+            src="${escapeHtml(url)}"
+            alt="Miniatura ${i + 1}"
+            class="${i === 0 ? "active" : ""}"
+            onclick="selectModalPhoto('${escapeHtml(url)}', this)"
+          />
+        `
+        )
+        .join("");
+
+      els.galleryModal.classList.add("open");
+      els.galleryModal.setAttribute("aria-hidden", "false");
+    };
+
+    window.selectModalPhoto = function (url, thumbEl) {
+      els.modalMainImg.src = url;
+      document.querySelectorAll("#modalThumbs img").forEach((img) => img.classList.remove("active"));
+      if (thumbEl) thumbEl.classList.add("active");
+    };
+
+    function closeGallery() {
+      els.galleryModal.classList.remove("open");
+      els.galleryModal.setAttribute("aria-hidden", "true");
+    }
+
+    function setCategory(category) {
+      activeCategory = category;
+      els.currentCategoryTitle.textContent = category;
+
+      const subtitles = {
+        TIMES: "Clubes de futebol de botão — filtre por continente, país, estado ou temporada.",
+        SELECOES: "Seleções nacionais — filtre por continente, país ou temporada.",
+        BANDAS: "Linha especial de bandas — estrutura pronta para os próximos cadastros.",
+        DESENHOS: "Linha especial de desenhos — estrutura pronta para os próximos cadastros."
+      };
+      els.currentCategorySubtitle.textContent = subtitles[category] || "";
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.category === category);
+      });
+
+      els.filterContinente.value = "";
+      els.filterPais.value = "";
+      els.filterEstado.value = "";
+      els.filterTemporada.value = "";
+      syncFilterOptions();
+      renderCatalog();
+
+      if (window.innerWidth <= 860) {
+        els.sidebar.classList.remove("open");
+      }
+    }
+
+    async function initCatalog() {
+      try {
+        let rows = [];
+        if (SHEET_CSV_URL && !SHEET_CSV_URL.startsWith("COLE_AQUI")) {
+          const resp = await fetch(SHEET_CSV_URL);
+          if (!resp.ok) throw new Error("Falha ao buscar CSV da planilha");
+          const csvText = await resp.text();
+          rows = parseCSV(csvText);
+        } else {
+          rows = SAMPLE_ROWS;
+          els.resultsCounter.textContent = "Modo exemplo (configure SHEET_CSV_URL)";
+        }
+
+        allItems = rows.map(normalizeRow).filter((i) => i.Tipo);
+        updateCategoryCounts();
+        syncFilterOptions();
+        renderCatalog();
+      } catch (err) {
+        console.error(err);
+        els.resultsCounter.textContent = "Erro ao carregar planilha";
+        els.catalogGrid.innerHTML = `
+          <div class="empty-state">
+            <h3>Não foi possível carregar os dados agora</h3>
+            <p>Verifique se a aba "Catalogo" está publicada como CSV na Web e se a URL está correta.</p>
+          </div>
+        `;
+      }
+    }
+
+    els.categoryNav.addEventListener("click", (e) => {
+      const btn = e.target.closest(".nav-btn");
+      if (btn && btn.dataset.category) {
+        setCategory(btn.dataset.category);
+      }
+    });
+
+    [els.filterContinente, els.filterPais, els.filterEstado, els.filterTemporada].forEach((sel) => {
+      sel.addEventListener("change", () => {
+        syncFilterOptions();
+        renderCatalog();
+      });
+    });
+
+    els.filterBusca.addEventListener("input", renderCatalog);
+
+    els.btnLimparFiltros.addEventListener("click", () => {
+      els.filterContinente.value = "";
+      els.filterPais.value = "";
+      els.filterEstado.value = "";
+      els.filterTemporada.value = "";
+      els.filterBusca.value = "";
+      syncFilterOptions();
+      renderCatalog();
+    });
+
+    els.btnMenuMobile.addEventListener("click", () => {
+      els.sidebar.classList.toggle("open");
+    });
+
+    els.btnCloseModal.addEventListener("click", closeGallery);
+    els.galleryModal.addEventListener("click", (e) => {
+      if (e.target === els.galleryModal) closeGallery();
+    });
+
+    initCatalog();
+  </script>
+</body>
+</html>
