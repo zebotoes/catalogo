@@ -818,14 +818,15 @@
 
     function parseTemporadaInfo(rawTemporada, rawUniforme) {
       const texto = String(rawTemporada || "").trim();
-      const matchZeBotoes = texto.match(/zebotoes[-_\s]*(\d+)?$/i);
+      const matchZeBotoes = texto.match(/(?:z[eé]\s*bot[oõ]es|zebotoes)[-\s_]*(\d+)?$/i);
 
       if (matchZeBotoes) {
         const sufixo = matchZeBotoes[1] || "";
+        const label = sufixo ? `Zé Botões - ${sufixo.padStart(2, "0")}` : "Zé Botões";
         return {
           edicaoTipo: "edicao",
-          temporadaLabel: "Zé Botões",
-          filtroValor: "Edição: Zé Botões",
+          temporadaLabel: label,
+          filtroValor: `Edição: ${label}`,
           uniformeFormatado: formatUniforme(rawUniforme, sufixo)
         };
       }
@@ -848,7 +849,7 @@
 
       const partes = [item.Clube_Selecao];
       if (item.edicaoTipo === "edicao") {
-        partes.push("Edição: Zé Botões");
+        partes.push("Edição: " + item.temporadaLabel);
       } else if (item.temporadaLabel) {
         partes.push("Temporada: " + item.temporadaLabel);
       }
