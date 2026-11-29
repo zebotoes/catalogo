@@ -374,14 +374,28 @@
     }
 
     .card-title {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--ink-main);
       line-height: 1.25;
     }
 
+    .card-specs {
+      font-size: 0.84rem;
+      color: var(--ink-main);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-weight: 600;
+    }
+
+    .card-specs span strong {
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
     .card-meta {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--ink-muted);
       display: flex;
       flex-wrap: wrap;
@@ -642,7 +656,7 @@
       </div>
 
       <div class="filter-group">
-        <label for="filterTemporada">Temporada</label>
+        <label for="filterTemporada">Temporada / Edição</label>
         <select id="filterTemporada">
           <option value="">Todas</option>
         </select>
@@ -650,7 +664,7 @@
 
       <div class="filter-group">
         <label for="filterBusca">Buscar clube / seleção</label>
-        <input id="filterBusca" type="text" placeholder="Ex.: Flamengo, Argentina, 1986..." />
+        <input id="filterBusca" type="text" placeholder="Ex.: Flamengo, Argentina, 2023..." />
       </div>
 
       <button class="btn-clear" id="btnLimparFiltros" type="button">Limpar filtros</button>
@@ -679,22 +693,34 @@
 
   <script>
     // Cole aqui a URL CSV publicada da aba "Catalogo" no Google Sheets
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSTRc6b4a9MIon6eQp1WXC9A2qIFZIjiplZzmtDVEItAJ4vBi1mtZOO8jrXS89XF0mnqU4KDGab9MdB/pub?gid=1478472155&single=true&output=csv";
+    const SHEET_CSV_URL = "COLE_AQUI_A_URL_CSV_PUBLICADA_DA_ABA_CATALOGO";
     const WHATSAPP_NUMBER = "5511982591584";
 
-    // Dados de exemplo caso a URL CSV ainda não tenha sido configurada
     const SAMPLE_ROWS = [
       {
-        Tipo: "SELECOES",
+        Tipo: "TIMES",
         Continente: "AMERICA",
         Pais: "Argentina",
         Estado: "",
-        Clube_Selecao: "Argentina",
-        Temporada: "1986",
-        Uniforme: "01",
-        Brasao_Nome: "brasao-argentina.png",
-        Brasao_Url: "https://lh3.googleusercontent.com/d/1dQQ7v4J",
-        Fotos_Urls: "https://lh3.googleusercontent.com/d/1dQQ7v4J",
+        Clube_Selecao: "Godoy Cruz",
+        Temporada: "Godoy-Cruz-2023",
+        Uniforme: "1",
+        Brasao_Nome: "brasao-godoy-cruz.png",
+        Brasao_Url: "",
+        Fotos_Urls: "",
+        Link_WhatsApp: ""
+      },
+      {
+        Tipo: "TIMES",
+        Continente: "AMERICA",
+        Pais: "Argentina",
+        Estado: "",
+        Clube_Selecao: "Godoy Cruz",
+        Temporada: "Godoy-Cruz-zebotoes-02",
+        Uniforme: "",
+        Brasao_Nome: "brasao-godoy-cruz.png",
+        Brasao_Url: "",
+        Fotos_Urls: "",
         Link_WhatsApp: ""
       }
     ];
@@ -724,7 +750,6 @@
       modalWhatsLink: document.getElementById("modalWhatsLink")
     };
 
-    // Parser CSV compatível com campos entre aspas e vírgulas internas
     function parseCSV(text) {
       const rows = [];
       let row = [];
@@ -777,14 +802,61 @@
       });
     }
 
+    function formatUniforme(rawUniforme, sufixoModelo) {
+      const limpo = String(rawUniforme || "")
+        .replace(/^uniforme\s*/i, "")
+        .trim();
+
+      if (limpo) {
+        return /^\d+$/.test(limpo) ? limpo.padStart(2, "0") : limpo;
+      }
+      if (sufixoModelo) {
+        return /^\d+$/.test(sufixoModelo) ? sufixoModelo.padStart(2, "0") : sufixoModelo;
+      }
+      return "";
+    }
+
+    function parseTemporadaInfo(rawTemporada, rawUniforme) {
+      const texto = String(rawTemporada || "").trim();
+      const matchZeBotoes = texto.match(/zebotoes[-_\s]*(\d+)?$/i);
+
+      if (matchZeBotoes) {
+        const sufixo = matchZeBotoes[1] || "";
+        return {
+          edicaoTipo: "edicao",
+          temporadaLabel: "Zé Botões",
+          filtroValor: "Edição: Zé Botões",
+          uniformeFormatado: formatUniforme(rawUniforme, sufixo)
+        };
+      }
+
+      const matchAno = texto.match(/(\d{4})$/);
+      const ano = matchAno ? matchAno[1] : texto;
+
+      return {
+        edicaoTipo: "temporada",
+        temporadaLabel: ano,
+        filtroValor: ano,
+        uniformeFormatado: formatUniforme(rawUniforme, "")
+      };
+    }
+
     function buildWhatsAppUrl(item) {
       if (item.Link_WhatsApp && item.Link_WhatsApp.startsWith("http")) {
         return item.Link_WhatsApp;
       }
-      const titulo = [item.Clube_Selecao, item.Temporada, item.Uniforme ? "Uniforme " + item.Uniforme : ""]
-        .filter(Boolean)
-        .join(" - ");
-      const msg = "Olá! Vi o " + titulo + " no catálogo da Zé Botões e gostaria de fazer um pedido.";
+
+      const partes = [item.Clube_Selecao];
+      if (item.edicaoTipo === "edicao") {
+        partes.push("Edição: Zé Botões");
+      } else if (item.temporadaLabel) {
+        partes.push("Temporada: " + item.temporadaLabel);
+      }
+      if (item.uniformeFormatado) {
+        partes.push("Uniforme: " + item.uniformeFormatado);
+      }
+
+      const msg = "Olá! Vi " + partes.join(" | ") + " no catálogo da Zé Botões e gostaria de fazer um pedido.";
       return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
     }
 
@@ -799,18 +871,26 @@
         raw.Brasao_Url.startsWith("http") &&
         (raw.Brasao_Nome || "").toUpperCase() !== "SEM-BRASAO";
 
-      return {
+      const tempInfo = parseTemporadaInfo(raw.Temporada, raw.Uniforme);
+
+      const normalized = {
         Tipo: (raw.Tipo || "").toUpperCase().trim(),
         Continente: (raw.Continente || "").toUpperCase().trim(),
         Pais: (raw.Pais || "").trim(),
         Estado: (raw.Estado || "").trim(),
         Clube_Selecao: (raw.Clube_Selecao || "").trim(),
-        Temporada: (raw.Temporada || "").trim(),
-        Uniforme: (raw.Uniforme || "").trim(),
+        Temporada_Bruta: (raw.Temporada || "").trim(),
+        edicaoTipo: tempInfo.edicaoTipo,
+        temporadaLabel: tempInfo.temporadaLabel,
+        filtroValor: tempInfo.filtroValor,
+        uniformeFormatado: tempInfo.uniformeFormatado,
         Brasao_Url: brasaoValido ? raw.Brasao_Url.trim() : "",
         Fotos_Urls: fotos,
-        Link_WhatsApp: buildWhatsAppUrl(raw)
+        Link_WhatsApp: raw.Link_WhatsApp || ""
       };
+
+      normalized.Link_WhatsApp = buildWhatsAppUrl(normalized);
+      return normalized;
     }
 
     function updateCategoryCounts() {
@@ -862,7 +942,7 @@
         ? afterPais.filter((i) => i.Estado === els.filterEstado.value)
         : afterPais;
 
-      populateSelect(els.filterTemporada, afterEstado.map((i) => i.Temporada), "Todas");
+      populateSelect(els.filterTemporada, afterEstado.map((i) => i.filtroValor), "Todas");
     }
 
     function getFilteredItems() {
@@ -877,9 +957,15 @@
         if (cont && item.Continente !== cont) return false;
         if (pais && item.Pais !== pais) return false;
         if (estado && item.Estado !== estado) return false;
-        if (temp && item.Temporada !== temp) return false;
+        if (temp && item.filtroValor !== temp) return false;
         if (busca) {
-          const hay = [item.Clube_Selecao, item.Pais, item.Estado, item.Temporada, item.Uniforme]
+          const hay = [
+            item.Clube_Selecao,
+            item.Pais,
+            item.Estado,
+            item.temporadaLabel,
+            item.uniformeFormatado
+          ]
             .join(" ")
             .toLowerCase();
           if (!hay.includes(busca)) return false;
@@ -918,10 +1004,7 @@
 
       els.catalogGrid.innerHTML = items
         .map((item, idx) => {
-          const title = [item.Clube_Selecao, item.Temporada]
-            .filter(Boolean)
-            .join(" - ") || "Item sem título";
-
+          const title = item.Clube_Selecao || "Item sem título";
           const coverUrl = item.Fotos_Urls[0] || item.Brasao_Url || "";
           const photoCount = item.Fotos_Urls.length;
 
@@ -933,11 +1016,18 @@
             ? `<img class="uniform-photo" src="${escapeHtml(coverUrl)}" alt="${escapeHtml(title)}" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\\'height:100%;display:flex;align-items:center;justify-content:center;color:#5c6860;font-weight:700;font-size:0.85rem;\\'>Foto indisponível no momento</div>'" />`
             : `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:#5c6860;font-weight:700;font-size:0.85rem;">Sem foto cadastrada</div>`;
 
-          const tags = [
-            item.Uniforme ? `Uniforme ${item.Uniforme}` : "",
-            item.Pais,
-            item.Estado
-          ]
+          const linhaEdicao =
+            item.edicaoTipo === "edicao"
+              ? `<span><strong>Edição:</strong> ${escapeHtml(item.temporadaLabel)}</span>`
+              : item.temporadaLabel
+              ? `<span><strong>Temporada:</strong> ${escapeHtml(item.temporadaLabel)}</span>`
+              : "";
+
+          const linhaUniforme = item.uniformeFormatado
+            ? `<span><strong>Uniforme:</strong> ${escapeHtml(item.uniformeFormatado)}</span>`
+            : "";
+
+          const tags = [item.Pais, item.Estado]
             .filter(Boolean)
             .map((t) => `<span class="meta-tag">${escapeHtml(t)}</span>`)
             .join("");
@@ -953,7 +1043,11 @@
                   ${brasaoHtml}
                   <h2 class="card-title">${escapeHtml(title)}</h2>
                 </div>
-                <div class="card-meta">${tags}</div>
+                <div class="card-specs">
+                  ${linhaEdicao}
+                  ${linhaUniforme}
+                </div>
+                ${tags ? `<div class="card-meta">${tags}</div>` : ""}
                 <div class="card-actions">
                   <button class="btn-gallery" type="button" onclick="openGallery(${idx})">Ver fotos</button>
                   <a class="btn-whats" href="${escapeHtml(item.Link_WhatsApp)}" target="_blank" rel="noopener noreferrer">
@@ -972,15 +1066,21 @@
       const item = items[filteredIndex];
       if (!item) return;
 
-      const title = [item.Clube_Selecao, item.Temporada, item.Uniforme ? "Uniforme " + item.Uniforme : ""]
-        .filter(Boolean)
-        .join(" - ");
+      const detalhes = [item.Clube_Selecao];
+      if (item.edicaoTipo === "edicao") {
+        detalhes.push("Edição: " + item.temporadaLabel);
+      } else if (item.temporadaLabel) {
+        detalhes.push("Temporada: " + item.temporadaLabel);
+      }
+      if (item.uniformeFormatado) {
+        detalhes.push("Uniforme: " + item.uniformeFormatado);
+      }
 
       const gallery = item.Fotos_Urls.length > 0 ? item.Fotos_Urls : item.Brasao_Url ? [item.Brasao_Url] : [];
-      els.modalTitle.textContent = title;
+      els.modalTitle.textContent = detalhes.join(" • ");
       els.modalWhatsLink.href = item.Link_WhatsApp;
       els.modalMainImg.src = gallery[0] || "";
-      els.modalMainImg.alt = title;
+      els.modalMainImg.alt = detalhes.join(" ");
 
       els.modalThumbs.innerHTML = gallery
         .map(
