@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="logo-redondo-1024.png" />
   <title>Zé Botões — Catálogo de Times e Seleções</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -61,6 +62,34 @@
       flex-shrink: 0;
       border-right: 4px solid var(--accent-gold);
       z-index: 30;
+    }
+
+    .brand-logo {
+      width: 108px;
+      height: 108px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      display: block;
+      border: 3px solid var(--accent-gold);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      background: #ffffff;
+    }
+
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-logo {
+      width: 34px;
+      height: 34px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--accent-gold);
+      background: #ffffff;
+      flex-shrink: 0;
     }
 
     .brand-box {
@@ -577,12 +606,16 @@
 </head>
 <body>
   <div class="mobile-topbar">
-    <span class="font-display" style="color: var(--accent-gold); font-size: 1.35rem;">ZÉ BOTÕES</span>
+    <div class="mobile-brand">
+      <img class="mobile-logo" src="logo-redondo-1024.png" alt="Logo Zé Botões" />
+      <span class="font-display" style="color: var(--accent-gold); font-size: 1.35rem;">ZÉ BOTÕES</span>
+    </div>
     <button class="menu-toggle" id="btnMenuMobile" type="button">Menu</button>
   </div>
 
   <aside class="sidebar" id="sidebar">
     <div class="brand-box">
+      <img class="brand-logo" src="logo-redondo-1024.png" alt="Logo Zé Botões" />
       <div class="brand-title">ZÉ BOTÕES</div>
       <div class="brand-sub">Times de Botão Sob Encomenda</div>
     </div>
